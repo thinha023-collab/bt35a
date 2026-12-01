@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 35a - Form đăng ký</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-wrapper">
+        <form id="registerForm" class="register-card" novalidate>
+            <h1>Đăng ký tài khoản</h1>
+            <p class="subtitle">Điền đầy đủ thông tin để tạo tài khoản mới</p>
+
+            <!-- Trường Tên -->
+            <div class="form-group">
+                <label for="fullName">Họ và tên</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Ví dụ: Nguyễn Văn An"
+                    autocomplete="name"
+                    required
+                    aria-describedby="nameError"
+                >
+                <small class="error-text" id="nameError"></small>
+            </div>
+
+            <!-- Trường Email -->
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="vidu@gmail.com"
+                    autocomplete="email"
+                    required
+                    aria-describedby="emailError"
+                >
+                <small class="error-text" id="emailError"></small>
+            </div>
+
+            <!-- Trường Mật khẩu (ẩn mặc định) -->
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Ít nhất 8 ký tự, gồm hoa, thường và số"
+                        autocomplete="new-password"
+                        required
+                        aria-describedby="passwordError"
+                    >
+                    <button type="button" id="togglePassword" class="toggle-btn" aria-label="Hiện hoặc ẩn mật khẩu">
+                        Hiện
+                    </button>
+                </div>
+                <small class="error-text" id="passwordError"></small>
+            </div>
+
+            <!-- Checkbox Đồng ý điều khoản -->
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label" for="agreeTerms">
+                    <input type="checkbox" id="agreeTerms" name="agreeTerms" required aria-describedby="termsError">
+                    <span>Tôi đồng ý với <a href="#terms" id="termsLink">điều khoản sử dụng</a></span>
+                </label>
+                <small class="error-text" id="termsError"></small>
+            </div>
+
+            <button type="submit" class="submit-btn">Đăng ký</button>
+
+            <!-- Thông báo thành công -->
+            <div id="successBox" class="success-box hidden" role="status" aria-live="polite"></div>
+        </form>
+
+        <details class="terms" id="terms">
+            <summary>Điều khoản sử dụng</summary>
+            <p>Đây là form thực hành. Thông tin tên và email được lưu trên trình duyệt của bạn; không nhập mật khẩu thật.</p>
+        </details>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
